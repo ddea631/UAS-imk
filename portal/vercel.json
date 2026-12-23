@@ -7,11 +7,21 @@
             "runtime": "vercel-php@0.9.0"
         }
     },
-    "regions": ["hnd1"],
-    "rewrites": [
+    "regions": [
+        "hnd1"
+    ],
+    "routes": [
         {
-            "source": "/(.*)",
-            "destination": "/api/index.php"
+            "src": "/(build|images)/(.*)",
+            "dest": "/$1/$2"
+        },
+        {
+            "src": "/(favicon.ico|robots.txt)",
+            "dest": "/$1"
+        },
+        {
+            "src": "/(.*)",
+            "dest": "/api/index.php"
         }
     ],
     "env": {
