@@ -1,0 +1,606 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riset &amp; Publikasi — Institut Teknologi Nusantara</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="522ce3722a994c7f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#00152A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#102A43',
+        'light-on-primary-container': '#E9F1FF',
+        'light-secondary': '#A23F00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE7',
+        'light-on-secondary-container': '#571E00',
+        'light-accent-orange': '#D95D16',
+        'light-on-accent-orange': '#1B1B1B',
+        'light-tertiary': '#201100',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EFEDF0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F9FB',
+        'light-surface-container': '#F1F3F7',
+        'light-surface-container-high': '#E6E9F0',
+        'light-surface-container-highest': '#DCE0E8',
+        'light-on-surface': '#1B1C1E',
+        'light-on-surface-variant': '#43474D',
+        'light-outline': '#74777E',
+        'light-outline-variant': '#C3C6CE',
+        'light-inverse-surface': '#102A43',
+        'light-inverse-on-surface': '#F2F0F3',
+        'dark-primary': '#B0C9E8',
+        'dark-on-primary': '#00152A',
+        'dark-primary-container': '#19324B',
+        'dark-on-primary-container': '#E9F1FF',
+        'dark-secondary': '#FFB595',
+        'dark-on-secondary': '#351000',
+        'dark-secondary-container': '#7C2E00',
+        'dark-on-secondary-container': '#FFEDE7',
+        'dark-accent-orange': '#EB6A24',
+        'dark-on-accent-orange': '#1B0900',
+        'dark-tertiary': '#E8C08C',
+        'dark-on-tertiary': '#291800',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-surface': '#0F1722',
+        'dark-surface-dim': '#0B1119',
+        'dark-surface-bright': '#1D2939',
+        'dark-surface-container-lowest': '#090E15',
+        'dark-surface-container-low': '#151F2E',
+        'dark-surface-container': '#192536',
+        'dark-surface-container-high': '#223146',
+        'dark-surface-container-highest': '#2B3D56',
+        'dark-on-surface': '#F1F3F7',
+        'dark-on-surface-variant': '#C3C6CE',
+        'dark-outline': '#8D9198',
+        'dark-outline-variant': '#43474D',
+        'dark-inverse-surface': '#F1F3F7',
+        'dark-inverse-on-surface': '#102A43',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Chivo"', 'sans-serif'],
+        'headline': ['"Chivo"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navbar Utama -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1240px] mx-auto px-gutter-lg h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="#beranda" class="flex items-center gap-gutter-sm shrink-0">
+          <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-primary leading-tight">Institut Teknologi Nusantara</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Sains · Rekayasa · Inovasi</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="flex items-center gap-gutter-lg">
+          <a href="#beranda" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change">Beranda</a>
+          <a href="#berita" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change">Berita</a>
+          <a href="#riset" class="font-label text-label-lg text-light-secondary border-b-2 border-light-secondary py-1">Riset &amp; Publikasi</a>
+          <a href="#prodi" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change">Program Studi</a>
+          <a href="#fasilitas" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change">Fasilitas</a>
+          <a href="#admin" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg">Portal Admin</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-light-surface-container-low">
+
+      <!-- Tajuk & Kotak Pencarian -->
+      <section class="bg-light-primary text-light-on-primary border-b border-light-outline-variant">
+        <div class="max-w-[1240px] mx-auto px-gutter-lg py-12 flex flex-col gap-gutter-lg">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-label text-label-md text-light-on-primary-container">
+            <a href="#beranda" class="hover:text-light-on-primary">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-light-on-primary">Riset &amp; Publikasi</span>
+          </nav>
+
+          <div class="flex items-end justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs max-w-2xl">
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-primary text-balance">
+                Repositori Riset &amp; Publikasi Ilmiah
+              </h1>
+              <p class="font-body text-body-lg text-light-on-primary-container text-pretty">
+                Telusuri artikel jurnal internasional, prosiding konferensi, paten, dan karya ilmiah sivitas akademika Institut Teknologi Nusantara.
+              </p>
+            </div>
+            <div class="flex items-center gap-gutter-lg shrink-0 bg-light-primary-container border border-light-on-primary-container/20 rounded-md px-gutter-lg py-gutter-md">
+              <div class="flex flex-col">
+                <span class="font-headline text-headline-md text-light-on-primary tabular-nums">1.482</span>
+                <span class="font-body text-body-sm text-light-on-primary-container">Total Publikasi</span>
+              </div>
+              <div class="w-px h-10 bg-light-on-primary-container/25"></div>
+              <div class="flex flex-col">
+                <span class="font-headline text-headline-md text-light-on-primary tabular-nums">184</span>
+                <span class="font-body text-body-sm text-light-on-primary-container">Dosen Peneliti</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kotak Pencarian & Filter -->
+          <div class="bg-light-surface-container-lowest text-light-on-surface rounded-lg p-gutter-md grid grid-cols-12 gap-gutter-md items-end">
+            <div class="col-span-6">
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Pencarian Publikasi</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+                  <input id="pub-search-input" type="search" placeholder="Cari judul, nama dosen, atau kata kunci..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+              </label>
+            </div>
+
+            <div class="col-span-2">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-primary">Tahun Terbit</span>
+                <select id="pub-year-filter" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="Semua">Semua Tahun</option>
+                  <option value="2026">2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="col-span-2">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-primary">Jenis Publikasi</span>
+                <select id="pub-type-filter" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="Semua">Semua Jenis</option>
+                  <option value="Jurnal Internasional">Jurnal Internasional</option>
+                  <option value="Prosiding Konferensi">Prosiding Konferensi</option>
+                  <option value="Paten">Paten</option>
+                  <option value="Buku Referensi">Buku Referensi</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="col-span-2 flex gap-gutter-xs">
+              <button id="pub-search-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-4 py-2.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg hover:bg-light-accent-orange hover:text-light-on-accent-orange transition-colors duration-state-change">
+                <span>Terapkan</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Konten Daftar Publikasi -->
+      <div class="max-w-[1240px] mx-auto px-gutter-lg py-12 flex flex-col gap-gutter-lg">
+
+        <!-- Baris Info & Simulasi Hasil Kosong -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <p id="pub-result-count" class="font-body text-body-md text-light-on-surface-variant">
+            Menampilkan <strong class="text-light-primary tabular-nums">5</strong> dari <strong class="text-light-primary tabular-nums">1.482</strong> publikasi ilmiah
+          </p>
+          <div class="flex items-center gap-gutter-sm">
+            <button id="toggle-empty-demo" type="button" class="px-3.5 py-1.5 rounded border border-light-outline-variant bg-light-surface text-light-primary hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change">
+              Lihat Tampilan Hasil Kosong
+            </button>
+          </div>
+        </div>
+
+        <!-- Daftar Publikasi -->
+        <div id="pub-list" class="flex flex-col gap-gutter-md">
+
+          <!-- Item 1 -->
+          <article data-year="2026" data-type="Jurnal Internasional" data-search="navigasi otonom lidar visi komputer robot penyelamat ardiansyah putra" class="pub-item bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm hover:border-light-primary transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Jurnal Internasional</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2026</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">DOI: 10.1109/ITN.2026.90412</span>
+              </div>
+              <span class="font-label text-label-sm text-light-primary">Terindeks Scopus Q1</span>
+            </div>
+
+            <h2 class="font-title text-title-lg text-light-primary text-balance">
+              <a href="#detail-publikasi" class="hover:text-light-secondary transition-colors duration-state-change">
+                Navigasi Otonom Berbasis Fusi LiDAR 3D dan Visi Komputer Hemat Daya untuk Robot Penyelamat
+              </a>
+            </h2>
+
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Penulis: <a href="#profil-dosen" class="font-semibold text-light-primary hover:text-light-secondary underline">Dr. Ardiansyah Putra, S.T., M.T.</a>, Rina Kartika, M.Kom., Budi Santoso, Ph.D.
+            </p>
+
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="px-2.5 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Robotika</span>
+                <span class="px-2.5 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">LiDAR SLAM</span>
+                <span class="px-2.5 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Visi Komputer</span>
+              </div>
+              <a href="#detail-publikasi" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-primary">
+                <span>Detail Publikasi</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Item 2 -->
+          <article data-year="2026" data-type="Jurnal Internasional" data-search="sel surya perovskit efisiensi tinggi iklim tropis ratna kusuma energi terbarukan" class="pub-item bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm hover:border-light-primary transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Jurnal Internasional</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2026</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">DOI: 10.1016/j.solmat.2026.1128</span>
+              </div>
+              <span class="font-label text-label-sm text-light-primary">Terindeks Scopus Q1</span>
+            </div>
+
+            <h2 class="font-title text-title-lg text-light-primary text-balance">
+              <a href="#detail-publikasi" class="hover:text-light-secondary transition-colors duration-state-change">
+                Stabilitas Termal Lapisan Enkapsulasi Sel Surya Perovskit pada Kelembapan Iklim Tropis
+              </a>
+            </h2>
+
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Penulis: <a href="#profil-dosen" class="font-semibold text-light-primary hover:text-light-secondary underline">Prof. Dr. Ir. Ratna Kusuma, M.Eng.</a>, Dimas Pratama, M.T.
+            </p>
+
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="px-2.5 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Energi Surya</span>
+                <span class="px-2.5 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Material Maju</span>
+              </div>
+              <a href="#detail-publikasi" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-primary">
+                <span>Detail Publikasi</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Item 3 -->
+          <article data-year="2025" data-type="Prosiding Konferensi" data-search="model bahasa indonesia llm komputasi efisien ardiansyah putra rina kartika" class="pub-item bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm hover:border-light-primary transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm">Prosiding Konferensi</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2025</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">IEEE ICACS 2025</span>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Konferensi Internasional</span>
+            </div>
+
+            <h2 class="font-title text-title-lg text-light-primary text-balance">
+              <a href="#detail-publikasi" class="hover:text-light-secondary transition-colors duration-state-change">
+                Kuantisasi Model Bahasa Besar Berbahasa Indonesia untuk Inferensi pada Perangkat Tepi
+              </a>
+            </h2>
+
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Penulis: Rina Kartika, M.Kom., <a href="#profil-dosen" class="font-semibold text-light-primary hover:text-light-secondary underline">Dr. Ardiansyah Putra, S.T., M.T.</a>
+            </p>
+
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="px-2.5 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Kecerdasan Artifisial</span>
+                <span class="px-2.5 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Edge Computing</span>
+              </div>
+              <a href="#detail-publikasi" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-primary">
+                <span>Detail Publikasi</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Item 4 -->
+          <article data-year="2024" data-type="Paten" data-search="sensor kelembapan tanah iot pertanian presisi hendra wijaya paten" class="pub-item bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm hover:border-light-primary transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm">Paten</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2024</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">IDP000089421</span>
+              </div>
+              <span class="font-label text-label-sm text-light-primary">Paten Terdaftar DJKI</span>
+            </div>
+
+            <h2 class="font-title text-title-lg text-light-primary text-balance">
+              <a href="#detail-publikasi" class="hover:text-light-secondary transition-colors duration-state-change">
+                Rangkaian Sensor Dielektrik Nirkabel Bertenaga Surya untuk Pemantauan Irigasi Lahan Sawah
+              </a>
+            </h2>
+
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Inventor: <a href="#profil-dosen" class="font-semibold text-light-primary hover:text-light-secondary underline">Prof. Dr. Ir. Hendra Wijaya, M.Sc.</a>, Ir. Teguh Prasetyo, M.T.
+            </p>
+
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="px-2.5 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">IoT Pertanian</span>
+                <span class="px-2.5 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Instrumentasi</span>
+              </div>
+              <a href="#detail-publikasi" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-primary">
+                <span>Detail Publikasi</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Item 5 -->
+          <article data-year="2023" data-type="Buku Referensi" data-search="rekayasa struktur tahan gempa beton bertulang budi santoso buku" class="pub-item bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm hover:border-light-primary transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm">Buku Referensi</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2023</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">ISBN: 978-602-8412-55-1</span>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Penerbit ITN Press</span>
+            </div>
+
+            <h2 class="font-title text-title-lg text-light-primary text-balance">
+              <a href="#detail-publikasi" class="hover:text-light-secondary transition-colors duration-state-change">
+                Rekayasa Struktur Beton Bertulang Tahan Gempa untuk Infrastruktur Publik Indonesia
+              </a>
+            </h2>
+
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Penulis: Dr. Ir. Slamet Riyadi, M.T., <a href="#profil-dosen" class="font-semibold text-light-primary hover:text-light-secondary underline">Budi Santoso, Ph.D.</a>
+            </p>
+
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="px-2.5 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Teknik Sipil</span>
+                <span class="px-2.5 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Mitigasi Gempa</span>
+              </div>
+              <a href="#detail-publikasi" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:text-light-primary">
+                <span>Detail Publikasi</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Tampilan Hasil Kosong -->
+        <div id="pub-empty-state" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-12 text-center flex flex-col items-center gap-gutter-md">
+          <div class="w-16 h-16 rounded-full bg-light-surface-container flex items-center justify-center text-light-primary">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">search_off</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs max-w-md">
+            <h2 class="font-headline text-headline-md text-light-primary">Tidak ada publikasi yang cocok</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Pencarian Anda tidak menemukan hasil pada kombinasi tahun atau jenis publikasi yang dipilih. Coba kata kunci lebih umum atau atur ulang filter.
+            </p>
+          </div>
+          <button id="pub-reset-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+            <span>Atur Ulang Pencarian &amp; Filter</span>
+          </button>
+        </div>
+
+        <!-- Pagination -->
+        <nav id="pub-pagination" aria-label="Navigasi halaman publikasi" class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant">
+          <span class="font-body text-body-sm text-light-on-surface-variant">Halaman 1 dari 297</span>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" disabled class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container text-light-on-surface-variant font-label text-label-md opacity-60 cursor-not-allowed">Sebelumnya</button>
+            <button type="button" aria-current="page" class="w-9 h-9 rounded bg-light-primary text-light-on-primary font-mono text-mono-sm">1</button>
+            <button type="button" class="w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container font-mono text-mono-sm">2</button>
+            <button type="button" class="w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container font-mono text-mono-sm">3</button>
+            <span class="px-2 font-mono text-mono-sm text-light-on-surface-variant">…</span>
+            <button type="button" class="w-11 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container font-mono text-mono-sm">297</button>
+            <button type="button" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container font-label text-label-md">Berikutnya</button>
+          </div>
+        </nav>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-primary text-light-on-primary">
+      <div class="max-w-[1240px] mx-auto px-gutter-lg py-12 grid grid-cols-12 gap-gutter-xl">
+        <div class="col-span-5 flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded bg-light-secondary text-light-on-secondary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+            </div>
+            <span class="font-headline text-title-lg text-light-on-primary">Institut Teknologi Nusantara</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-primary-container max-w-sm">
+            Jl. Ganesha Inovasi No. 10, Bandung 40132, Jawa Barat, Indonesia.
+          </p>
+          <p class="font-mono text-mono-sm text-light-on-primary-container">
+            humas@itn.ac.id · (022) 250-4810
+          </p>
+        </div>
+
+        <div class="col-span-2 flex flex-col gap-gutter-sm">
+          <h4 class="font-label text-label-lg text-light-on-primary">Akademik</h4>
+          <a href="#prodi" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">Program Studi</a>
+          <a href="#fasilitas" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">Fasilitas Kampus</a>
+          <a href="#beasiswa" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">Beasiswa</a>
+        </div>
+
+        <div class="col-span-2 flex flex-col gap-gutter-sm">
+          <h4 class="font-label text-label-lg text-light-on-primary">Riset</h4>
+          <a href="#riset" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">Daftar Publikasi</a>
+          <a href="#dosen" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">Profil Peneliti</a>
+          <a href="#berita" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">Berita &amp; Agenda</a>
+        </div>
+
+        <div class="col-span-3 flex flex-col gap-gutter-sm">
+          <h4 class="font-label text-label-lg text-light-on-primary">Sistem &amp; Layanan</h4>
+          <a href="#admin" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">Login Portal Admin</a>
+          <a href="#repositori" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">Repositori Ilmiah</a>
+          <a href="#kontak" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">Pusat Bantuan</a>
+        </div>
+      </div>
+
+      <div class="border-t border-light-on-primary-container/20">
+        <div class="max-w-[1240px] mx-auto px-gutter-lg py-gutter-md flex items-center justify-between text-light-on-primary-container">
+          <span class="font-body text-body-sm">© 2026 Institut Teknologi Nusantara. Seluruh hak cipta dilindungi.</span>
+          <span class="font-body text-body-sm">Portal Akademik &amp; Riset Terpadu</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var searchInput = document.getElementById('pub-search-input');
+      var yearFilter = document.getElementById('pub-year-filter');
+      var typeFilter = document.getElementById('pub-type-filter');
+      var searchBtn = document.getElementById('pub-search-btn');
+      var items = document.querySelectorAll('.pub-item');
+      var listEl = document.getElementById('pub-list');
+      var emptyEl = document.getElementById('pub-empty-state');
+      var paginationEl = document.getElementById('pub-pagination');
+      var countEl = document.getElementById('pub-result-count');
+      var resetBtn = document.getElementById('pub-reset-btn');
+      var toggleEmptyBtn = document.getElementById('toggle-empty-demo');
+      var isEmptyDemo = false;
+
+      function filterPublications() {
+        isEmptyDemo = false;
+        var q = (searchInput.value || '').trim().toLowerCase();
+        var yr = yearFilter.value;
+        var tp = typeFilter.value;
+        var visible = 0;
+
+        items.forEach(function (el) {
+          var elYear = el.getAttribute('data-year');
+          var elType = el.getAttribute('data-type');
+          var elSearch = (el.getAttribute('data-search') || '').toLowerCase();
+          var matchQ = !q || elSearch.indexOf(q) !== -1;
+          var matchY = yr === 'Semua' || elYear === yr;
+          var matchT = tp === 'Semua' || elType === tp;
+          if (matchQ && matchY && matchT) {
+            el.removeAttribute('hidden');
+            visible++;
+          } else {
+            el.setAttribute('hidden', '');
+          }
+        });
+
+        updateVisibility(visible);
+      }
+
+      function updateVisibility(visible) {
+        if (visible === 0) {
+          listEl.setAttribute('hidden', '');
+          paginationEl.setAttribute('hidden', '');
+          emptyEl.removeAttribute('hidden');
+          countEl.innerHTML = 'Menampilkan <strong class="text-light-primary tabular-nums">0</strong> publikasi ilmiah';
+        } else {
+          listEl.removeAttribute('hidden');
+          paginationEl.removeAttribute('hidden');
+          emptyEl.setAttribute('hidden', '');
+          countEl.innerHTML = 'Menampilkan <strong class="text-light-primary tabular-nums">' + visible + '</strong> dari <strong class="text-light-primary tabular-nums">1.482</strong> publikasi ilmiah';
+        }
+      }
+
+      if (searchBtn) searchBtn.addEventListener('click', filterPublications);
+      if (searchInput) searchInput.addEventListener('input', filterPublications);
+      if (yearFilter) yearFilter.addEventListener('change', filterPublications);
+      if (typeFilter) typeFilter.addEventListener('change', filterPublications);
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          yearFilter.value = 'Semua';
+          typeFilter.value = 'Semua';
+          toggleEmptyBtn.textContent = 'Lihat Tampilan Hasil Kosong';
+          filterPublications();
+        });
+      }
+
+      if (toggleEmptyBtn) {
+        toggleEmptyBtn.addEventListener('click', function () {
+          isEmptyDemo = !isEmptyDemo;
+          if (isEmptyDemo) {
+            toggleEmptyBtn.textContent = 'Kembalikan Daftar Publikasi';
+            updateVisibility(0);
+          } else {
+            toggleEmptyBtn.textContent = 'Lihat Tampilan Hasil Kosong';
+            filterPublications();
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

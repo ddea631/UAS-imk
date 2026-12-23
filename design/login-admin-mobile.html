@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin (Mobile) — Institut Teknologi Nusantara</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="522ce3722a994c7f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#00152A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#102A43',
+        'light-on-primary-container': '#E9F1FF',
+        'light-secondary': '#A23F00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE7',
+        'light-on-secondary-container': '#571E00',
+        'light-accent-orange': '#D95D16',
+        'light-on-accent-orange': '#1B1B1B',
+        'light-tertiary': '#201100',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EFEDF0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F9FB',
+        'light-surface-container': '#F1F3F7',
+        'light-surface-container-high': '#E6E9F0',
+        'light-surface-container-highest': '#DCE0E8',
+        'light-on-surface': '#1B1C1E',
+        'light-on-surface-variant': '#43474D',
+        'light-outline': '#74777E',
+        'light-outline-variant': '#C3C6CE',
+        'light-inverse-surface': '#102A43',
+        'light-inverse-on-surface': '#F2F0F3',
+        'dark-primary': '#B0C9E8',
+        'dark-on-primary': '#00152A',
+        'dark-primary-container': '#19324B',
+        'dark-on-primary-container': '#E9F1FF',
+        'dark-secondary': '#FFB595',
+        'dark-on-secondary': '#351000',
+        'dark-secondary-container': '#7C2E00',
+        'dark-on-secondary-container': '#FFEDE7',
+        'dark-accent-orange': '#EB6A24',
+        'dark-on-accent-orange': '#1B0900',
+        'dark-tertiary': '#E8C08C',
+        'dark-on-tertiary': '#291800',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-surface': '#0F1722',
+        'dark-surface-dim': '#0B1119',
+        'dark-surface-bright': '#1D2939',
+        'dark-surface-container-lowest': '#090E15',
+        'dark-surface-container-low': '#151F2E',
+        'dark-surface-container': '#192536',
+        'dark-surface-container-high': '#223146',
+        'dark-surface-container-highest': '#2B3D56',
+        'dark-on-surface': '#F1F3F7',
+        'dark-on-surface-variant': '#C3C6CE',
+        'dark-outline': '#8D9198',
+        'dark-outline-variant': '#43474D',
+        'dark-inverse-surface': '#F1F3F7',
+        'dark-inverse-on-surface': '#102A43',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Chivo"', 'sans-serif'],
+        'headline': ['"Chivo"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between">
+
+    <header class="bg-light-primary text-light-on-primary px-gutter-md py-gutter-lg flex items-center gap-gutter-sm">
+      <div class="w-9 h-9 rounded bg-light-secondary text-light-on-secondary flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+      </div>
+      <div class="flex flex-col">
+        <span class="font-headline text-title-md text-light-on-primary leading-tight">Institut Teknologi Nusantara</span>
+        <span class="font-label text-label-sm text-light-on-primary-container">Portal Pengelola Akademik</span>
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-xl flex items-center justify-center">
+      <div class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-primary">Masuk Admin</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Masuk menggunakan email institusi dan kata sandi Anda.</p>
+        </div>
+
+        <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-primary">Email Institusi / NIP</span>
+            <input type="email" placeholder="admin@itn.ac.id" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-primary">Kata Sandi</span>
+            <input type="password" placeholder="Masukkan kata sandi" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface">
+          </label>
+
+          <div class="flex items-center justify-between">
+            <label class="inline-flex items-center gap-gutter-xs">
+              <input type="checkbox" class="rounded border-light-outline-variant text-light-primary">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Ingat saya</span>
+            </label>
+            <a href="#lupa-sandi" class="font-label text-label-sm text-light-secondary">Lupa sandi?</a>
+          </div>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-5 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span>Masuk ke Dasbor</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+
+        <div class="pt-gutter-sm border-t border-light-outline-variant text-center">
+          <a href="#beranda" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>Kembali ke Beranda</span>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="px-gutter-md py-gutter-md text-center">
+      <span class="font-body text-body-sm text-light-on-surface-variant">© 2026 Institut Teknologi Nusantara</span>
+    </footer>
+
+  </div>
+
+
+</body></html>

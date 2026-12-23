@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — Institut Teknologi Nusantara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #00152A;
+      --on-primary: #FFFFFF;
+      --primary-container: #102A43;
+      --on-primary-container: #E9F1FF;
+      --secondary: #A23F00;
+      --on-secondary: #FFFFFF;
+      --secondary-container: #FFEDE7;
+      --on-secondary-container: #571E00;
+      --accent-orange: #D95D16;
+      --on-accent-orange: #1B1B1B;
+      --surface: #FFFFFF;
+      --surface-low: #F8F9FB;
+      --surface-container: #F1F3F7;
+      --on-surface: #1B1C1E;
+      --on-surface-variant: #43474D;
+      --outline-variant: #C3C6CE;
+      --font-display: "Chivo", sans-serif;
+      --font-body: "Plus Jakarta Sans", sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 22px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, p, ul { margin: 0; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button { font: inherit; cursor: pointer; }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .icon {
+      font-family: "Material Symbols Outlined";
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      width: 1em;
+      height: 1em;
+      overflow: hidden;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+    .icon-sm { font-size: 17px; }
+    .icon-md { font-size: 20px; }
+    .icon-lg { font-size: 26px; }
+
+    .only-mobile { display: none; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+    .btn-secondary:hover {
+      background: var(--accent-orange);
+      color: var(--on-accent-orange);
+    }
+    .btn-tertiary-dark {
+      background: var(--primary-container);
+      color: var(--on-primary);
+      border-color: var(--on-primary-container);
+    }
+    .btn-tertiary-dark:hover { background: var(--primary); }
+    .btn-primary {
+      gap: 4px;
+      padding: 8px 16px;
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--primary-container); }
+    .main-nav > a.btn-primary,
+    .main-nav > a.btn-primary:hover,
+    .mobile-nav a.btn-primary,
+    .mobile-nav a.btn-primary:hover {
+      color: var(--on-primary);
+    }
+    .btn-outline {
+      gap: 4px;
+      padding: 8px 16px;
+      background: var(--surface);
+      color: var(--primary);
+      border-color: var(--outline-variant);
+    }
+    .btn-outline:hover { background: var(--surface-container); }
+
+    /* Badge & pill */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: var(--secondary);
+      color: var(--on-secondary);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      background: var(--surface-container);
+      color: var(--primary);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+    .pill-warm {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: 0.025em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .headline {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 34px;
+      line-height: 42px;
+      letter-spacing: -0.25px;
+      color: var(--primary);
+      text-wrap: balance;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .header-inner {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      line-height: 1.25;
+      color: var(--primary);
+    }
+    .brand-sub {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: var(--secondary);
+    }
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .main-nav > a {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      padding: 4px 0;
+      transition: color 120ms ease-out;
+    }
+    .main-nav > a:hover { color: var(--primary); }
+    .main-nav > a.is-active {
+      color: var(--secondary);
+      border-bottom: 2px solid var(--secondary);
+    }
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--outline-variant);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--primary);
+    }
+    .menu-toggle:hover { background: var(--surface-low); }
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px;
+      background: var(--surface);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .mobile-nav.is-open { display: flex; }
+    .mobile-nav a {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+      text-decoration: none;
+      color: var(--on-surface);
+    }
+    .mobile-nav a:hover { background: var(--surface-low); }
+    .mobile-nav a.is-active {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .mobile-nav a.btn-primary {
+      margin-top: 4px;
+      padding: 10px 16px;
+      color: var(--on-primary);
+    }
+    .mobile-nav a.btn-primary:hover {
+      background: var(--primary-container);
+      color: var(--on-primary);
+    }
+
+    /* Sections */
+    main[id], section[id] { scroll-margin-top: 96px; }
+    .section-hero { background: var(--primary); color: var(--on-primary); }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+      padding: 64px 0;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 44px;
+      line-height: 52px;
+      letter-spacing: -0.5px;
+      color: var(--on-primary);
+      text-wrap: balance;
+    }
+    .hero-desc {
+      max-width: 65ch;
+      font-size: 16px;
+      line-height: 26px;
+      color: var(--on-primary-container);
+      text-wrap: pretty;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      padding-top: 4px;
+    }
+    .hero-stats {
+      align-self: stretch;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(233, 241, 255, 0.25);
+    }
+    .hero-stat { display: flex; flex-direction: column; }
+    .hero-stat strong {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 34px;
+      color: var(--on-primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-stat span {
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--on-primary-container);
+    }
+    .hero-media {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(233, 241, 255, 0.2);
+      background: var(--primary-container);
+    }
+    .hero-media img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+    }
+
+    /* Rector */
+    .section-rector {
+      background: var(--surface);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .rector-inner {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 32px;
+      align-items: center;
+      padding: 64px 0;
+    }
+    .rector-media { grid-column: span 4; }
+    .rector-media img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-low);
+    }
+    .rector-copy {
+      grid-column: span 8;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .rector-quote {
+      font-size: 16px;
+      line-height: 26px;
+      color: var(--on-surface-variant);
+      text-wrap: pretty;
+    }
+    .rector-note {
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--on-surface-variant);
+      text-wrap: pretty;
+    }
+    .rector-author {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-top: 8px;
+    }
+    .rector-avatar {
+      display: none;
+      width: 80px;
+      height: 80px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--outline-variant);
+      flex-shrink: 0;
+    }
+    .rector-author-name {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 17px;
+      line-height: 24px;
+      color: var(--primary);
+    }
+    .rector-author-role {
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--on-surface-variant);
+    }
+
+    /* News & announcements */
+    .section-news { background: var(--surface-low); }
+    .news-layout {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 32px;
+      padding: 80px 0;
+    }
+    .news-col {
+      grid-column: span 8;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+    .announce-col {
+      grid-column: span 4;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+    .col-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .col-head-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .news-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: 12px;
+      overflow: hidden;
+      text-decoration: none;
+      transition: border-color 120ms ease-out;
+    }
+    .news-card:hover { border-color: var(--primary); }
+    .news-card img {
+      width: 100%;
+      height: 176px;
+      object-fit: cover;
+    }
+    .news-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .news-body-top {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .news-meta {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+      color: var(--secondary);
+    }
+    .news-title {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 28px;
+      color: var(--primary);
+      text-wrap: balance;
+      transition: color 120ms ease-out;
+    }
+    .news-card:hover .news-title { color: var(--secondary); }
+    .news-excerpt {
+      font-size: 16px;
+      line-height: 26px;
+      color: var(--on-surface-variant);
+      text-wrap: pretty;
+    }
+    .readmore {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding-top: 4px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+      color: var(--primary);
+    }
+    .announce-list {
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .announce-item {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .announce-item + .announce-item { border-top: 1px solid var(--outline-variant); }
+    .announce-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .announce-date {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .announce-title {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 28px;
+      color: var(--primary);
+    }
+    .announce-desc {
+      font-size: 16px;
+      line-height: 26px;
+      color: var(--on-surface-variant);
+    }
+
+    /* Research & publications */
+    .section-riset {
+      background: var(--surface);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .riset-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      padding: 80px 0;
+    }
+    .riset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .riset-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      height: 100%;
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .riset-top {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .riset-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .riset-year {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .riset-title {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 28px;
+      color: var(--primary);
+      text-wrap: balance;
+    }
+    .riset-authors {
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--on-surface-variant);
+    }
+    .riset-venue {
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--on-surface-variant);
+    }
+    .riset-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px solid var(--outline-variant);
+    }
+    .riset-metrics {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .riset-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+      color: var(--primary);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 120ms ease-out;
+    }
+    .riset-link:hover { color: var(--secondary); }
+
+    /* Vision & mission */
+    .section-visi {
+      background: var(--surface);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .visi-inner {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 32px;
+      align-items: stretch;
+      padding: 80px 0;
+    }
+    .visi-card {
+      grid-column: span 5;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .visi-card .eyebrow { color: var(--secondary-container); }
+    .visi-card h2 { color: var(--on-primary); }
+    .visi-card p {
+      font-size: 16px;
+      line-height: 26px;
+      color: var(--on-primary-container);
+      text-wrap: pretty;
+    }
+    .visi-body {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .visi-foot {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(233, 241, 255, 0.25);
+      color: var(--on-primary-container);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    .misi-card {
+      grid-column: span 7;
+      background: var(--surface-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .misi-head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .misi-list {
+      list-style: none;
+      padding: 4px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .misi-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .misi-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      background: var(--secondary);
+      color: var(--on-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 18px;
+    }
+    .misi-list p {
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--on-surface-variant);
+      text-wrap: pretty;
+    }
+
+    /* Programs */
+    .section-prodi { background: var(--surface-low); }
+    .prodi-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      padding: 80px 0;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .section-head .head-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .section-head .head-note {
+      max-width: 28rem;
+      text-align: right;
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--on-surface-variant);
+    }
+    .prodi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .prodi-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      height: 100%;
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .prodi-top {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .prodi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .prodi-head .icon { color: var(--secondary); }
+    .prodi-title {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 28px;
+      color: var(--primary);
+      margin-top: 0;
+    }
+    .prodi-desc {
+      font-size: 16px;
+      line-height: 26px;
+      color: var(--on-surface-variant);
+    }
+    .prodi-levels {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--on-surface-variant);
+    }
+
+    /* Facilities */
+    .section-fasilitas {
+      background: var(--surface);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .fasilitas-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      padding: 80px 0;
+    }
+    .fasilitas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .fasilitas-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .fasilitas-card img {
+      width: 100%;
+      height: 208px;
+      object-fit: cover;
+    }
+    .fasilitas-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .fasilitas-title {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 28px;
+      color: var(--primary);
+    }
+    .fasilitas-desc {
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--on-surface-variant);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 32px;
+      padding: 48px 0;
+    }
+    .footer-brand {
+      grid-column: span 5;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .footer-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--secondary);
+      color: var(--on-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .footer-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 28px;
+      color: var(--on-primary);
+    }
+    .footer-address {
+      max-width: 24rem;
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--on-primary-container);
+    }
+    .footer-contact {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--on-primary-container);
+    }
+    .footer-col {
+      grid-column: span 2;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .footer-col-wide { grid-column: span 3; }
+    .footer-col h4 {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+      color: var(--on-primary);
+    }
+    .footer-col a {
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--on-primary-container);
+      text-decoration: none;
+      transition: color 120ms ease-out;
+    }
+    .footer-col a:hover { color: var(--on-primary); }
+    .footer-bottom { border-top: 1px solid rgba(16, 42, 67, 0.2); }
+    .footer-bottom-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      color: var(--on-primary-container);
+      font-size: 13px;
+      line-height: 20px;
+    }
+
+    /* Responsive: mobile & tablet (360px target) */
+    @media (max-width: 1023px) {
+      .container { padding: 0 16px; }
+      main[id], section[id] { scroll-margin-top: 80px; }
+      .only-desktop { display: none; }
+      .only-mobile { display: inline; }
+
+      .header-inner { height: 64px; gap: 8px; }
+      .brand-mark { width: 36px; height: 36px; }
+      .brand-title { font-size: 17px; }
+      .main-nav { display: none; }
+      .menu-toggle { display: inline-flex; }
+
+      .hero-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        align-items: stretch;
+        padding: 32px 0;
+      }
+      .hero-copy { display: contents; }
+      .hero-badge { order: 1; }
+      .hero-title { order: 2; font-size: 30px; line-height: 38px; letter-spacing: -0.25px; }
+      .hero-desc { order: 3; font-size: 14px; line-height: 22px; max-width: none; }
+      .hero-media { order: 4; border-radius: 12px; }
+      .hero-media img { height: 192px; }
+      .hero-actions {
+        order: 5;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 8px;
+        padding-top: 0;
+      }
+      .hero-actions .btn { width: 100%; }
+      .hero-stats {
+        order: 6;
+        gap: 8px;
+        padding-top: 16px;
+      }
+      .hero-stat strong { font-family: var(--font-display); font-size: 20px; line-height: 28px; }
+
+      .rector-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+        padding: 48px 0;
+      }
+      .rector-media { display: none; }
+      .rector-copy { display: contents; }
+      .rector-copy .eyebrow { order: 1; }
+      .rector-copy .headline { order: 2; font-size: 24px; line-height: 32px; letter-spacing: 0; }
+      .rector-author { order: 3; padding-top: 0; }
+      .rector-avatar { display: block; }
+      .rector-quote { order: 4; font-size: 16px; line-height: 26px; }
+      .rector-note { order: 5; }
+
+      .news-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        padding: 48px 0;
+      }
+      .news-col, .announce-col { gap: 24px; }
+      .col-head { align-items: center; }
+      .headline { font-size: 24px; line-height: 32px; letter-spacing: 0; }
+      .col-head .btn-outline {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--primary);
+        text-decoration: underline;
+      }
+      .col-head .btn-outline:hover { background: transparent; }
+      .news-grid { grid-template-columns: 1fr; gap: 24px; }
+      .news-body { padding: 24px; gap: 8px; }
+      .news-body .readmore { display: none; }
+      .announce-item { padding: 20px; }
+
+      .riset-inner { padding: 48px 0; gap: 24px; }
+      .riset-grid { grid-template-columns: 1fr; gap: 16px; }
+      .riset-card { padding: 16px; gap: 12px; }
+      .riset-title { font-size: 20px; line-height: 28px; }
+      .riset-foot { padding-top: 12px; }
+
+      .visi-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        padding: 48px 0;
+      }
+      .visi-card, .misi-card { padding: 24px; }
+
+      .prodi-inner { padding: 48px 0; gap: 24px; }
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .section-head .head-note { text-align: left; max-width: none; }
+      .prodi-grid { grid-template-columns: 1fr; gap: 16px; }
+      .prodi-card { padding: 16px; gap: 8px; }
+      .prodi-title { font-size: 20px; line-height: 28px; }
+      .prodi-desc { font-size: 16px; line-height: 26px; }
+
+      .fasilitas-inner { padding: 48px 0; gap: 24px; }
+      .fasilitas-grid { grid-template-columns: 1fr; gap: 24px; }
+      .fasilitas-card img { height: 176px; }
+      .fasilitas-body { padding: 16px; }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        padding: 32px 0;
+      }
+      .footer-brand { grid-column: 1 / -1; gap: 12px; }
+      .footer-address { max-width: none; font-size: 13px; line-height: 20px; }
+      .footer-col, .footer-col-wide { grid-column: auto; }
+      .footer-bottom-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 16px 0;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .footer-grid { gap: 24px 16px; }
+      .footer-title { font-size: 17px; line-height: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header class="site-header">
+      <div class="container">
+        <div class="header-inner">
+          <a href="#beranda" class="brand">
+            <span class="brand-mark">
+              <span class="icon icon-md" aria-hidden="true">school</span>
+            </span>
+            <span class="brand-text">
+              <span class="brand-title only-desktop">Institut Teknologi Nusantara</span>
+              <span class="brand-title only-mobile">ITN Nusantara</span>
+              <span class="brand-sub only-desktop">Sains · Rekayasa · Inovasi</span>
+              <span class="brand-sub only-mobile">Portal Akademik</span>
+            </span>
+          </a>
+
+          <nav class="main-nav" aria-label="Navigasi utama">
+            <a href="#beranda" data-nav-link class="is-active" aria-current="location">Beranda</a>
+            <a href="#berita" data-nav-link>Berita</a>
+            <a href="#riset" data-nav-link>Riset &amp; Publikasi</a>
+            <a href="#prodi" data-nav-link>Program Studi</a>
+            <a href="#fasilitas" data-nav-link>Fasilitas</a>
+            <a href="#admin" class="btn btn-primary">
+              <span class="icon icon-sm" aria-hidden="true">admin_panel_settings</span>
+              <span>Portal Admin</span>
+            </a>
+          </nav>
+
+          <button id="mobile-menu-toggle" class="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-nav-drawer">
+            <span class="icon icon-md" id="mobile-menu-icon" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+        <nav id="mobile-nav-drawer" class="mobile-nav" aria-label="Menu navigasi seluler">
+          <a href="#beranda" data-nav-link class="is-active" aria-current="location">Beranda</a>
+          <a href="#berita" data-nav-link>Berita</a>
+          <a href="#riset" data-nav-link>Riset &amp; Publikasi</a>
+          <a href="#prodi" data-nav-link>Program Studi</a>
+          <a href="#fasilitas" data-nav-link>Fasilitas</a>
+          <a href="#admin" class="btn btn-primary">
+            <span class="icon icon-sm" aria-hidden="true">admin_panel_settings</span>
+            <span>Portal Admin</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="beranda">
+
+      <section class="section-hero" aria-labelledby="hero-title">
+        <div class="container">
+          <div class="hero-inner">
+            <div class="hero-copy">
+              <span class="badge hero-badge">
+                <span class="only-desktop">Penerimaan Mahasiswa Baru 2027/2028 Dibuka</span>
+                <span class="only-mobile">PMB 2027/2028 Dibuka</span>
+              </span>
+
+              <h1 id="hero-title" class="hero-title">Membangun Masa Depan Teknologi Melalui Riset Terapan</h1>
+
+              <p class="hero-desc">Institut Teknologi Nusantara memadukan pendidikan teknik berstandar internasional, laboratorium mutakhir, dan kolaborasi industri untuk menjawab tantangan global.</p>
+
+              <div class="hero-actions">
+                <a href="#prodi" class="btn btn-secondary">
+                  <span>Jelajahi Program Studi</span>
+                  <span class="icon icon-sm" aria-hidden="true">arrow_forward</span>
+                </a>
+                <a href="#riset" class="btn btn-tertiary-dark">
+                  <span class="icon icon-sm" aria-hidden="true">menu_book</span>
+                  <span>Telusuri Riset &amp; Publikasi</span>
+                </a>
+              </div>
+
+              <div class="hero-stats">
+                <div class="hero-stat">
+                  <strong>24</strong>
+                  <span class="only-desktop">Program Studi Terakreditasi</span>
+                  <span class="only-mobile">Prodi</span>
+                </div>
+                <div class="hero-stat">
+                  <strong>1.480+</strong>
+                  <span class="only-desktop">Publikasi Terindeks Global</span>
+                  <span class="only-mobile">Publikasi</span>
+                </div>
+                <div class="hero-stat">
+                  <strong>94%</strong>
+                  <span class="only-desktop">Serapan Lulusan Industri</span>
+                  <span class="only-mobile">Serapan</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-media">
+              <img src="assets/images/hero_campus.jpg" alt="Gedung utama kampus Institut Teknologi Nusantara dengan arsitektur modern" width="1200" height="840">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-rector" aria-labelledby="rector-title">
+        <div class="container">
+          <div class="rector-inner">
+            <div class="rector-media">
+              <img src="assets/images/rector_portrait.jpg" alt="Potret Prof. Dr. Ir. Hendra Wijaya, M.Sc., Rektor Institut Teknologi Nusantara" width="800" height="800">
+            </div>
+            <div class="rector-copy">
+              <span class="eyebrow">Sambutan Rektor</span>
+              <h2 id="rector-title" class="headline">Mencetak Insinyur dan Peneliti yang Berdampak Nyata</h2>
+              <div class="rector-author">
+                <img class="rector-avatar" src="assets/images/rector_portrait.jpg" alt="Prof. Dr. Ir. Hendra Wijaya, M.Sc." width="80" height="80">
+                <div>
+                  <div class="rector-author-name">Prof. Dr. Ir. Hendra Wijaya, M.Sc.</div>
+                  <div class="rector-author-role">Rektor Institut Teknologi Nusantara · Periode 2024–2028</div>
+                </div>
+              </div>
+              <p class="rector-quote">“Selamat datang di portal resmi Institut Teknologi Nusantara. Di era transformasi digital dan transisi energi hijau, perguruan tinggi teknik memiliki tanggung jawab moral untuk menghadirkan solusi berbasis sains yang dapat dirasakan langsung oleh masyarakat dan industri nasional.”</p>
+              <p class="rector-note">Melalui ekosistem riset terbuka, kurikulum adaptif, dan kemitraan strategis bersama lebih dari 120 mitra industri, kami mengundang sivitas akademika dan calon mahasiswa untuk bersama-sama merancang masa depan teknologi Indonesia.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="berita" class="section-news">
+        <div class="container">
+          <div class="news-layout">
+            <div class="news-col">
+              <div class="col-head">
+                <div class="col-head-text">
+                  <span class="eyebrow">Kabar Kampus</span>
+                  <h2 class="headline">Berita Terbaru</h2>
+                </div>
+                <a href="#daftar-berita" class="btn btn-outline">
+                  <span class="only-desktop">Lihat Semua Berita</span>
+                  <span class="only-mobile">Lihat Semua</span>
+                  <span class="icon icon-sm only-desktop" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+
+              <div class="news-grid">
+                <a href="#detail-berita-1" class="news-card">
+                  <img src="assets/images/news_robotics.jpg" alt="Mahasiswa ITN menguji robot penyelamat otonom di laboratorium" width="800" height="450">
+                  <div class="news-body">
+                    <div class="news-body-top">
+                      <span class="news-meta">20 Des 2026 · Prestasi</span>
+                      <h3 class="news-title">Tim Robotika ITN Raih Medali Emas Kontes Nasional</h3>
+                      <p class="news-excerpt">Robot penyelamat otonom berbasis visi komputer unggul atas 42 tim perguruan tinggi.</p>
+                    </div>
+                    <span class="readmore">
+                      <span>Baca Selengkapnya</span>
+                      <span class="icon icon-sm" aria-hidden="true">arrow_forward</span>
+                    </span>
+                  </div>
+                </a>
+
+                <a href="#detail-berita-2" class="news-card">
+                  <img src="assets/images/news_solar.jpg" alt="Peneliti memeriksa panel surya efisiensi tinggi di atap gedung inovasi" width="800" height="450">
+                  <div class="news-body">
+                    <div class="news-body-top">
+                      <span class="news-meta">15 Des 2026 · Riset</span>
+                      <h3 class="news-title">Pusat Energi Hijau Kembangkan Sel Surya Perovskit</h3>
+                      <p class="news-excerpt">Efisiensi konversi mencapai 26,4% dalam uji ketahanan iklim tropis selama 12 bulan.</p>
+                    </div>
+                    <span class="readmore">
+                      <span>Baca Selengkapnya</span>
+                      <span class="icon icon-sm" aria-hidden="true">arrow_forward</span>
+                    </span>
+                  </div>
+                </a>
+
+                <a href="#detail-berita-3" class="news-card">
+                  <img src="assets/images/news_symposium.jpg" alt="Simposium internasional kecerdasan artifisial di auditorium ITN" width="800" height="450">
+                  <div class="news-body">
+                    <div class="news-body-top">
+                      <span class="news-meta">10 Des 2026 · Akademik</span>
+                      <h3 class="news-title">Simposium Internasional AI &amp; Komputasi Berkelanjutan</h3>
+                      <p class="news-excerpt">Menghadirkan 18 pembicara kunci dari Asia Pasifik dan Eropa di Auditorium Utama.</p>
+                    </div>
+                    <span class="readmore">
+                      <span>Baca Selengkapnya</span>
+                      <span class="icon icon-sm" aria-hidden="true">arrow_forward</span>
+                    </span>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <aside class="announce-col" aria-labelledby="announce-title">
+              <div class="col-head-text">
+                <span class="eyebrow">Papan Informasi</span>
+                <h2 id="announce-title" class="headline">Pengumuman</h2>
+              </div>
+
+              <div class="announce-list">
+                <article class="announce-item">
+                  <div class="announce-meta">
+                    <span class="pill pill-warm">Penting</span>
+                    <span class="announce-date">22 Des 2026</span>
+                  </div>
+                  <h3 class="announce-title">Jadwal Registrasi Ulang Semester Genap 2026/2027</h3>
+                  <p class="announce-desc">Pengisian KRS daring dibuka mulai 4 hingga 15 Januari 2027 melalui sistem akademik.</p>
+                </article>
+
+                <article class="announce-item">
+                  <div class="announce-meta">
+                    <span class="pill">Beasiswa</span>
+                    <span class="announce-date">18 Des 2026</span>
+                  </div>
+                  <h3 class="announce-title">Beasiswa Riset Pascasarjana Energi Terbarukan</h3>
+                  <p class="announce-desc">Tersedia 30 kuota pendanaan penuh untuk pelamar program Magister dan Doktor.</p>
+                </article>
+
+                <article class="announce-item">
+                  <div class="announce-meta">
+                    <span class="pill">Hibah Riset</span>
+                    <span class="announce-date">12 Des 2026</span>
+                  </div>
+                  <h3 class="announce-title">Penerimaan Proposal Hibah Inovasi Dosen 2027</h3>
+                  <p class="announce-desc">Unggah proposal penelitian kolaboratif paling lambat 30 Januari 2027.</p>
+                </article>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="riset" class="section-riset" aria-labelledby="riset-title">
+        <div class="container">
+          <div class="riset-inner">
+            <div class="section-head">
+              <div class="head-text">
+                <span class="eyebrow">Luaran Ilmiah</span>
+                <h2 id="riset-title" class="headline">Riset &amp; Publikasi</h2>
+              </div>
+              <p class="head-note">Tiga publikasi terbaru dari dosen dan peneliti Institut Teknologi Nusantara.</p>
+            </div>
+
+            <div class="riset-grid">
+              <article class="riset-card">
+                <div class="riset-top">
+                  <div class="riset-meta">
+                    <span class="pill">Jurnal Internasional</span>
+                    <span class="riset-year">2026</span>
+                  </div>
+                  <h3 class="riset-title">Sel Surya Perovskit Stabil di Iklim Tropis dengan Efisiensi 26,4%</h3>
+                  <p class="riset-authors">R. Pratama, S. Wijaya, A. Kusuma</p>
+                  <p class="riset-venue">Renewable Energy · Vol. 214</p>
+                </div>
+                <div class="riset-foot">
+                  <span class="riset-metrics">Scopus Q1 · 48 sitasi</span>
+                  <a href="#detail-publikasi-1" class="riset-link">
+                    <span>Lihat Detail</span>
+                    <span class="icon icon-sm" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+
+              <article class="riset-card">
+                <div class="riset-top">
+                  <div class="riset-meta">
+                    <span class="pill">Jurnal Internasional</span>
+                    <span class="riset-year">2026</span>
+                  </div>
+                  <h3 class="riset-title">Kendali Adaptif Berbasis Pembelajaran Mendalam untuk Robot Penyelamat Otonom</h3>
+                  <p class="riset-authors">D. Nugroho, M. Fadhilah, H. Saputra</p>
+                  <p class="riset-venue">IEEE Robotics and Automation Letters</p>
+                </div>
+                <div class="riset-foot">
+                  <span class="riset-metrics">Scopus Q1 · 31 sitasi</span>
+                  <a href="#detail-publikasi-2" class="riset-link">
+                    <span>Lihat Detail</span>
+                    <span class="icon icon-sm" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+
+              <article class="riset-card">
+                <div class="riset-top">
+                  <div class="riset-meta">
+                    <span class="pill">Konferensi Internasional</span>
+                    <span class="riset-year">2025</span>
+                  </div>
+                  <h3 class="riset-title">Pemodelan Stokastik Risiko Banjir Perkotaan dengan Penginderaan Jauh</h3>
+                  <p class="riset-authors">N. Lestari, B. Santoso</p>
+                  <p class="riset-venue">Proceedings of ICAE 2025 · Bandung</p>
+                </div>
+                <div class="riset-foot">
+                  <span class="riset-metrics">Scopus Q2 · 19 sitasi</span>
+                  <a href="#detail-publikasi-3" class="riset-link">
+                    <span>Lihat Detail</span>
+                    <span class="icon icon-sm" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="visi" class="section-visi" aria-label="Visi dan Misi">
+        <div class="container">
+          <div class="visi-inner">
+            <div class="visi-card">
+              <div class="visi-body">
+                <span class="eyebrow">Arah Institusi</span>
+                <h2 class="headline">Visi Kami</h2>
+                <p>Menjadi institut teknologi rujukan di Asia Tenggara yang unggul dalam riset terapan, inovasi rekayasa berkelanjutan, dan pembentukan talenta teknologi berintegritas pada tahun 2035.</p>
+              </div>
+              <div class="visi-foot">
+                <span class="icon icon-md" aria-hidden="true">verified</span>
+                <span>Terakreditasi Unggul · BAN-PT &amp; IABEE</span>
+              </div>
+            </div>
+
+            <div class="misi-card">
+              <div class="misi-head">
+                <span class="eyebrow">Mandat Akademik</span>
+                <h2 class="headline">Misi Institusi</h2>
+              </div>
+              <ul class="misi-list">
+                <li>
+                  <span class="misi-num">1</span>
+                  <p>Menyelenggarakan pendidikan tinggi sains dan teknologi yang adaptif terhadap perkembangan industri global dan kebutuhan nasional.</p>
+                </li>
+                <li>
+                  <span class="misi-num">2</span>
+                  <p>Menghasilkan penelitian bereputasi internasional serta hilirisasi paten teknologi tepat guna bagi masyarakat.</p>
+                </li>
+                <li>
+                  <span class="misi-num">3</span>
+                  <p>Membangun tata kelola kampus yang transparan, kolaboratif, dan berkelanjutan berbasis ekosistem digital.</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="prodi" class="section-prodi">
+        <div class="container">
+          <div class="prodi-inner">
+            <div class="section-head">
+              <div class="head-text">
+                <span class="eyebrow">Pendidikan Tinggi</span>
+                <h2 class="headline">Program Studi Unggulan</h2>
+              </div>
+              <p class="head-note">Enam bidang keilmuan utama untuk jenjang Sarjana (S1), Magister (S2), dan Doktor (S3).</p>
+            </div>
+
+            <div class="prodi-grid">
+              <article class="prodi-card">
+                <div class="prodi-top">
+                  <div class="prodi-head">
+                    <span class="icon icon-lg" aria-hidden="true">memory</span>
+                    <span class="pill">Akreditasi Unggul</span>
+                  </div>
+                  <h3 class="prodi-title">Teknik Informatika &amp; AI</h3>
+                  <p class="prodi-desc">Rekayasa perangkat lunak, pembelajaran mesin, keamanan siber, dan sistem awan.</p>
+                </div>
+                <span class="prodi-levels">S1 · S2 · S3</span>
+              </article>
+
+              <article class="prodi-card">
+                <div class="prodi-top">
+                  <div class="prodi-head">
+                    <span class="icon icon-lg" aria-hidden="true">bolt</span>
+                    <span class="pill">Akreditasi Unggul</span>
+                  </div>
+                  <h3 class="prodi-title">Teknik Elektro &amp; Energi</h3>
+                  <p class="prodi-desc">Sistem kendali otomatis, elektronika daya, jaringan pintar, dan energi terbarukan.</p>
+                </div>
+                <span class="prodi-levels">S1 · S2 · S3</span>
+              </article>
+
+              <article class="prodi-card">
+                <div class="prodi-top">
+                  <div class="prodi-head">
+                    <span class="icon icon-lg" aria-hidden="true">precision_manufacturing</span>
+                    <span class="pill">Akreditasi Unggul</span>
+                  </div>
+                  <h3 class="prodi-title">Teknik Mesin &amp; Robotika</h3>
+                  <p class="prodi-desc">Mekatronika, desain manufaktur presisi, termodinamika, dan otomasi industri.</p>
+                </div>
+                <span class="prodi-levels">S1 · S2</span>
+              </article>
+
+              <article class="prodi-card">
+                <div class="prodi-top">
+                  <div class="prodi-head">
+                    <span class="icon icon-lg" aria-hidden="true">engineering</span>
+                    <span class="pill">Akreditasi Unggul</span>
+                  </div>
+                  <h3 class="prodi-title">Teknik Sipil &amp; Infrastruktur</h3>
+                  <p class="prodi-desc">Rekayasa struktur tahan gempa, transportasi cerdas, dan konstruksi hijau.</p>
+                </div>
+                <span class="prodi-levels">S1 · S2 · S3</span>
+              </article>
+
+              <article class="prodi-card">
+                <div class="prodi-top">
+                  <div class="prodi-head">
+                    <span class="icon icon-lg" aria-hidden="true">biotech</span>
+                    <span class="pill">Akreditasi Baik Sekali</span>
+                  </div>
+                  <h3 class="prodi-title">Rekayasa Hayati &amp; Kimia</h3>
+                  <p class="prodi-desc">Bioproses industri, material polimer ramah lingkungan, dan teknologi pangan.</p>
+                </div>
+                <span class="prodi-levels">S1 · S2</span>
+              </article>
+
+              <article class="prodi-card">
+                <div class="prodi-top">
+                  <div class="prodi-head">
+                    <span class="icon icon-lg" aria-hidden="true">analytics</span>
+                    <span class="pill">Akreditasi Unggul</span>
+                  </div>
+                  <h3 class="prodi-title">Sains Data &amp; Statistika</h3>
+                  <p class="prodi-desc">Pemodelan stokastik, analitik mahadata, dan komputasi ilmiah lintas disiplin.</p>
+                </div>
+                <span class="prodi-levels">S1 · S2</span>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="fasilitas" class="section-fasilitas">
+        <div class="container">
+          <div class="fasilitas-inner">
+            <div class="head-text">
+              <span class="eyebrow">Ekosistem Riset</span>
+              <h2 class="headline">Fasilitas &amp; Laboratorium</h2>
+            </div>
+
+            <div class="fasilitas-grid">
+              <article class="fasilitas-card">
+                <img src="assets/images/facility_lab_ai.jpg" alt="Laboratorium Komputasi Kinerja Tinggi dan Kecerdasan Artifisial" width="800" height="520">
+                <div class="fasilitas-body">
+                  <h3 class="fasilitas-title">Pusat Komputasi &amp; AI</h3>
+                  <p class="fasilitas-desc">Klaster GPU berkapasitas tinggi untuk pelatihan model pembelajaran mendalam dan simulasi numerik.</p>
+                </div>
+              </article>
+
+              <article class="fasilitas-card">
+                <img src="assets/images/facility_workshop.jpg" alt="Bengkel Fabrikasi dan Purwarupa Teknik" width="800" height="520">
+                <div class="fasilitas-body">
+                  <h3 class="fasilitas-title">Bengkel Fabrikasi Terpadu</h3>
+                  <p class="fasilitas-desc">Fasilitas mesin CNC 5-sumbu, pencetak 3D industri, dan ruang uji material untuk purwarupa mahasiswa.</p>
+                </div>
+              </article>
+
+              <article class="fasilitas-card">
+                <img src="assets/images/facility_library.jpg" alt="Perpustakaan Digital dan Ruang Kolaborasi Akademik" width="800" height="520">
+                <div class="fasilitas-body">
+                  <h3 class="fasilitas-title">Perpustakaan Digital 24 Jam</h3>
+                  <p class="fasilitas-desc">Akses penuh ke lebih dari 180.000 jurnal ilmiah internasional dan ruang diskusi kolaboratif.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-brand-row">
+              <span class="footer-mark">
+                <span class="icon icon-sm" aria-hidden="true">school</span>
+              </span>
+              <span class="footer-title">Institut Teknologi Nusantara</span>
+            </div>
+            <p class="footer-address">Jl. Ganesha Inovasi No. 10, Bandung 40132, Jawa Barat, Indonesia.</p>
+            <p class="footer-contact">humas@itn.ac.id · (022) 250-4810</p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Akademik</h4>
+            <a href="#prodi">Program Studi</a>
+            <a href="#fasilitas">Fasilitas Kampus</a>
+            <a href="#beasiswa">Beasiswa</a>
+          </div>
+
+          <div class="footer-col">
+            <h4>Riset</h4>
+            <a href="#riset">Daftar Publikasi</a>
+            <a href="#dosen">Profil Peneliti</a>
+            <a href="#berita">Berita &amp; Agenda</a>
+          </div>
+
+          <div class="footer-col footer-col-wide">
+            <h4>Sistem &amp; Layanan</h4>
+            <a href="#admin">Login Portal Admin</a>
+            <a href="#repositori">Repositori Ilmiah</a>
+            <a href="#kontak">Pusat Bantuan</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container">
+          <div class="footer-bottom-inner">
+            <span>© 2026 Institut Teknologi Nusantara. Seluruh hak cipta dilindungi.</span>
+            <span>Portal Akademik &amp; Riset Terpadu</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      var icon = document.getElementById('mobile-menu-icon');
+
+      function setOpen(open) {
+        if (!drawer || !toggleBtn || !icon) return;
+        drawer.classList.toggle('is-open', open);
+        toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggleBtn.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+        icon.textContent = open ? 'close' : 'menu';
+      }
+
+      if (toggleBtn && drawer && icon) {
+        toggleBtn.addEventListener('click', function () {
+          setOpen(!drawer.classList.contains('is-open'));
+        });
+
+        drawer.addEventListener('click', function (event) {
+          if (event.target.closest('a')) setOpen(false);
+        });
+      }
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth >= 1024) setOpen(false);
+      });
+
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav-link]'));
+      var sectionIds = ['beranda', 'berita', 'riset', 'prodi', 'fasilitas'];
+      var sections = sectionIds.map(function (id) {
+        return document.getElementById(id);
+      }).filter(Boolean);
+      var header = document.querySelector('.site-header');
+      var ticking = false;
+
+      function setActive(id) {
+        navLinks.forEach(function (link) {
+          var active = link.getAttribute('href') === '#' + id;
+          link.classList.toggle('is-active', active);
+          if (active) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      function updateActive() {
+        ticking = false;
+        if (!sections.length) return;
+
+        var headerHeight = header ? header.getBoundingClientRect().height : 0;
+        var marker = window.pageYOffset + headerHeight + 24;
+        var current = sections[0].id;
+
+        sections.forEach(function (section) {
+          var top = section.getBoundingClientRect().top + window.pageYOffset;
+          if (top <= marker) current = section.id;
+        });
+
+        var atBottom = window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 2;
+        if (atBottom) current = sections[sections.length - 1].id;
+
+        setActive(current);
+      }
+
+      function requestUpdate() {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateActive);
+        }
+      }
+
+      navLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          var id = (link.getAttribute('href') || '').slice(1);
+          var isSection = sections.some(function (section) { return section.id === id; });
+          if (isSection) setActive(id);
+        });
+      });
+
+      window.addEventListener('scroll', requestUpdate, { passive: true });
+      window.addEventListener('resize', requestUpdate);
+      window.addEventListener('load', updateActive);
+      updateActive();
+    })();
+  </script>
+</body>
+</html>
