@@ -85,7 +85,7 @@
                 </h2>
 
                 <div class="flex items-center gap-gutter-md lg:hidden">
-                    <img src="{{ config('portal.rector_image') }}" alt="{{ config('portal.rector_name') }}" class="w-20 h-20 rounded-md object-cover border border-light-outline-variant shrink-0">
+                    <img src="{{ config('portal.rector_image') }}" alt="Potret {{ config('portal.rector_name') }}, Rektor {{ config('portal.name') }}" class="w-20 h-20 rounded-md object-cover border border-light-outline-variant shrink-0">
                     <div class="flex flex-col">
                         <span class="font-title text-title-md text-light-primary">{{ config('portal.rector_name') }}</span>
                         <span class="font-body text-body-md text-light-on-surface-variant">Rektor {{ config('portal.name') }}</span>
@@ -255,7 +255,10 @@
             @if ($facilities->isNotEmpty())
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
                     @foreach ($facilities as $facility)
-                        @php $image = $facility->image_url ?: 'https://picsum.photos/seed/facility-'.$facility->id.'/800/500'; @endphp
+                        @php
+                            $facilityImages = ['/images/facility_library.jpg', '/images/facility_workshop.jpg', '/images/facility_lab_ai.jpg'];
+                            $image = $facility->image_url ?: $facilityImages[$facility->id % count($facilityImages)];
+                        @endphp
                         <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
                             <img src="{{ $image }}" alt="{{ $facility->name }}" loading="lazy" class="w-full h-44 lg:h-52 object-cover">
                             <div class="p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-xs">

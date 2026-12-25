@@ -1,6 +1,6 @@
 <x-layouts.public :title="$researcher->name" active="publications">
     @php
-        $photo = $researcher->photo_url ?: 'https://i.pravatar.cc/400?u=researcher-'.$researcher->id;
+        $photo = $researcher->photo_url ?: '/images/rector_portrait.jpg';
     @endphp
 
     {{-- Tajuk Profil Dosen --}}

@@ -47,7 +47,10 @@
 
     <div class="max-w-[1240px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-lg lg:py-12 flex flex-col gap-gutter-lg lg:gap-gutter-xl">
         @if ($featured)
-            @php $featuredImage = $featured->image_url ?: 'https://picsum.photos/seed/news-'.$featured->id.'/1200/700'; @endphp
+            @php
+                $featuredImages = ['/images/news_robotics.jpg', '/images/news_solar.jpg', '/images/news_symposium.jpg'];
+                $featuredImage = $featured->image_url ?: $featuredImages[$featured->id % count($featuredImages)];
+            @endphp
             <a href="{{ route('news.show', $featured) }}" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md lg:rounded-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 hover:border-light-primary transition-colors">
                 <div class="lg:col-span-6">
                     <img src="{{ $featuredImage }}" alt="{{ $featured->title }}" class="w-full h-52 lg:h-full lg:min-h-[320px] object-cover">

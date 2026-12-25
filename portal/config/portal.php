@@ -7,7 +7,7 @@ return [
     'address' => 'Jl. Ganesha Inovasi No. 10, Bandung 40132, Jawa Barat, Indonesia.',
     'email' => 'humas@itn.ac.id',
     'phone' => '(022) 250-4810',
-    'hero_image' => 'https://picsum.photos/seed/itn-campus/1200/840',
-    'rector_image' => 'https://picsum.photos/seed/itn-rector/600/600',
+    'hero_image' => '/images/hero_campus.jpg',
+    'rector_image' => '/images/rector_portrait.jpg',
     'rector_name' => 'Prof. Dr. Ir. Hendra Wijaya, M.Sc.',
 ];

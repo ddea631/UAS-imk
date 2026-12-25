@@ -1,7 +1,8 @@
 @props(['news'])
 
 @php
-    $image = $news->image_url ?: 'https://picsum.photos/seed/news-'.$news->id.'/1200/600';
+    $newsImages = ['/images/news_robotics.jpg', '/images/news_solar.jpg', '/images/news_symposium.jpg'];
+    $image = $news->image_url ?: $newsImages[$news->id % count($newsImages)];
 @endphp
 
 <a href="{{ route('news.show', $news) }}" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full hover:border-light-primary transition-colors">

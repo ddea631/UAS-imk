@@ -44,10 +44,10 @@ class DatabaseSeeder extends Seeder
         ])->map(fn (array $data) => StudyProgram::create($data));
 
         $researchers = collect([
-            ['name' => 'Dr. Budi Santoso', 'nidn' => '0012345601', 'study_program_id' => $programs[0]->id, 'expertise' => 'Kecerdasan Buatan', 'photo_url' => 'https://i.pravatar.cc/300?img=11'],
-            ['name' => 'Ir. Siti Aminah, M.T.', 'nidn' => '0012345602', 'study_program_id' => $programs[1]->id, 'expertise' => 'Sistem Kendali', 'photo_url' => 'https://i.pravatar.cc/300?img=5'],
-            ['name' => 'Dr. Andi Wijaya', 'nidn' => '0012345603', 'study_program_id' => $programs[2]->id, 'expertise' => 'Struktur Bangunan', 'photo_url' => 'https://i.pravatar.cc/300?img=12'],
-            ['name' => 'Rina Kartika, M.Kom.', 'nidn' => '0012345604', 'study_program_id' => $programs[0]->id, 'expertise' => 'Rekayasa Perangkat Lunak', 'photo_url' => 'https://i.pravatar.cc/300?img=9'],
+            ['name' => 'Dr. Budi Santoso', 'nidn' => '0012345601', 'study_program_id' => $programs[0]->id, 'expertise' => 'Kecerdasan Buatan', 'photo_url' => '/images/rector_portrait.jpg'],
+            ['name' => 'Ir. Siti Aminah, M.T.', 'nidn' => '0012345602', 'study_program_id' => $programs[1]->id, 'expertise' => 'Sistem Kendali', 'photo_url' => '/images/rector_portrait.jpg'],
+            ['name' => 'Dr. Andi Wijaya', 'nidn' => '0012345603', 'study_program_id' => $programs[2]->id, 'expertise' => 'Struktur Bangunan', 'photo_url' => '/images/rector_portrait.jpg'],
+            ['name' => 'Rina Kartika, M.Kom.', 'nidn' => '0012345604', 'study_program_id' => $programs[0]->id, 'expertise' => 'Rekayasa Perangkat Lunak', 'photo_url' => '/images/rector_portrait.jpg'],
         ])->map(fn (array $data) => Researcher::create($data));
 
         $news = [
@@ -55,21 +55,21 @@ class DatabaseSeeder extends Seeder
                 'title' => 'Institut Teknologi Raih Penghargaan Riset Nasional',
                 'slug' => 'institut-teknologi-raih-penghargaan-riset-nasional',
                 'content' => 'Institut Teknologi kembali meraih penghargaan bergengsi di bidang riset nasional berkat dedikasi para dosen dan mahasiswa dalam menghasilkan inovasi yang bermanfaat bagi masyarakat.',
-                'image_url' => 'https://picsum.photos/seed/news1/1200/600',
+                'image_url' => '/images/news_robotics.jpg',
                 'published_at' => Carbon::now()->subDays(2),
             ],
             [
                 'title' => 'Pembukaan Pendaftaran Seminar Nasional Teknologi 2026',
                 'slug' => 'pembukaan-pendaftaran-seminar-nasional-teknologi-2026',
                 'content' => 'Seminar Nasional Teknologi 2026 akan diselenggarakan secara hybrid. Peserta dapat mengikuti sesi keynote, presentasi paper, dan diskusi panel bersama praktisi industri.',
-                'image_url' => 'https://picsum.photos/seed/news2/1200/600',
+                'image_url' => '/images/news_symposium.jpg',
                 'published_at' => Carbon::now()->subDays(5),
             ],
             [
                 'title' => 'Kerja Sama Institut Teknologi dengan Industri Teknologi',
                 'slug' => 'kerja-sama-institut-teknologi-dengan-industri-teknologi',
                 'content' => 'Penandatanganan nota kesepahaman dilakukan untuk memperkuat program magang mahasiswa serta kolaborasi penelitian terapan.',
-                'image_url' => 'https://picsum.photos/seed/news3/1200/600',
+                'image_url' => '/images/news_solar.jpg',
                 'published_at' => Carbon::now()->subDays(8),
             ],
         ];

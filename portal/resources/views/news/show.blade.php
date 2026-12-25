@@ -92,7 +92,10 @@
                         @if ($relatedNews->isNotEmpty())
                             <div class="flex flex-col divide-y divide-light-outline-variant">
                                 @foreach ($relatedNews as $related)
-                                    @php $relatedImage = $related->image_url ?: 'https://picsum.photos/seed/news-'.$related->id.'/400/300'; @endphp
+                                    @php
+                                        $relatedImages = ['/images/news_robotics.jpg', '/images/news_solar.jpg', '/images/news_symposium.jpg'];
+                                        $relatedImage = $related->image_url ?: $relatedImages[$related->id % count($relatedImages)];
+                                    @endphp
                                     <a href="{{ route('news.show', $related) }}" class="py-gutter-sm first:pt-0 last:pb-0 flex gap-gutter-sm group">
                                         <img src="{{ $relatedImage }}" alt="{{ $related->title }}" loading="lazy" class="w-20 h-16 rounded object-cover shrink-0">
                                         <div class="flex flex-col gap-gutter-xs">
